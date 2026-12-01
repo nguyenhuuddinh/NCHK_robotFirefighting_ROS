@@ -51,12 +51,12 @@ App RViz đang ghim cùng checksum và dùng đường dẫn model trong
 [`app_model.py`](apps/fire_robot_control/services/app_model.py).
 Xem [hướng dẫn mở app và yêu cầu triển khai](apps/fire_robot_control/README.md).
 
-## Các mốc source và hướng dẫn chạy
+## Thư mục trong repo
 
-- [Fire Robot Control](apps/fire_robot_control/README.md) hướng dẫn mở bản
-  preview và vận hành ứng dụng trên laptop.
-- [Snapshot ROS R5 ngày 29/10/2026](releases/r5_20261029/README.md) ghi lại
-  packet `0c54d9b79765`, checkpoint `best_29_10_2026.pt` và firmware ESP32-S3
-  đi kèm. Snapshot có manifest và trạng thái kiểm thử riêng.
-- [Workflow ROS nền](scripts/README.md) hướng dẫn quét map và chạy từng phần
-  từ workspace `ros2_ws/` ở gốc.
+| Thư mục | Nội dung |
+| --- | --- |
+| [`ros2_ws/`](ros2_ws/) | Workspace ROS 2, gồm launch trên Pi, mô tả robot, điều hướng, nhận diện lửa và watchdog |
+| [`apps/fire_robot_control/`](apps/fire_robot_control/README.md) | Giao diện RViz trên laptop và hướng dẫn mở bản xem thử |
+| [`models/`](models/) | Checkpoint YOLO `best_minireplay.pt` của ứng dụng |
+| [`scripts/`](scripts/README.md) | Script và hướng dẫn chạy theo từng phần từ workspace ROS |
+| [`releases/r5_20261029/`](releases/r5_20261029/README.md) | Snapshot R5 ghim theo checksum, được script build ứng dụng dùng làm nền triển khai |

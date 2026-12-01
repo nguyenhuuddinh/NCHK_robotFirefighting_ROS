@@ -3,6 +3,7 @@ ai/
 docs/
 AGENTS.md
 .codex_qa_backups/
+/RUNTIME_VALIDATION_HISTORY.md
 # ROS 2 build artifacts (repo root)
 /build/
 /install/
@@ -15,6 +16,8 @@ ros2_ws/log/
 
 # Local scratch files
 /test_debug.cpp
+/output/
+/tmp/
 
 # Python & IDE
 __pycache__/

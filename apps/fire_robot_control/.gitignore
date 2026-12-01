@@ -2,5 +2,10 @@ __pycache__/
 *.py[cod]
 build/
 artifacts/
-!docs/
-docs/qa_evidence/
+!/docs/
+/docs/*
+!/docs/assets/
+/docs/assets/*
+!/docs/assets/NATIVE_PREVIEW_TN1.png
+/checkpoint.json
+/HUONG_DAN_QUET_MAP_OFFLINE.txt

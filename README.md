@@ -1,8 +1,13 @@
 # Fire Robot · ROS 2
 
-Robot chữa cháy tự hành dùng ROS 2 Humble để lập bản đồ bằng LiDAR, điều
-hướng bằng Nav2 và nhận diện lửa bằng YOLO. Người vận hành xem bản đồ và camera
-trong ứng dụng Fire Robot Control trên laptop.
+**Fire Robot** là nguyên mẫu robot chữa cháy tự hành phát triển trên ROS 2
+Humble. Robot dùng LiDAR để lập bản đồ và định vị, Nav2 để di chuyển đến điểm
+đã chọn và YOLO để nhận diện lửa từ hình ảnh camera.
+
+Từ ứng dụng **Fire Robot Control** trên laptop, người vận hành có thể quét,
+lưu và chọn bản đồ, đặt điểm đến, theo dõi camera và dừng phiên vận hành.
+Repo này chứa workspace ROS 2, giao diện RViz và checkpoint YOLO dùng trên
+laptop.
 
 - Firmware điều khiển robot · [ESP32-S3](https://github.com/nguyenhuuddinh/NCHK_robotFirefighting_mainBoard_esp32_S3/tree/codex/raw-serial-bridge-v2)
 - Repo huấn luyện model AI của cộng sự: ...

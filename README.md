@@ -1,18 +1,57 @@
-# Fire Robot ROS 2
+# Fire Robot · ROS 2
 
-Robot chữa cháy dùng ROS 2 Humble: Raspberry Pi thu thập camera/Lidar và giao tiếp ESP32; laptop chạy Nav2, YOLO, RViz và điều phối hành vi.
+Robot chữa cháy tự hành dùng ROS 2 Humble để lập bản đồ bằng LiDAR, điều
+hướng bằng Nav2 và nhận diện lửa bằng YOLO. Người vận hành xem bản đồ và camera
+trong ứng dụng Fire Robot Control trên laptop.
 
-## Ứng dụng RViz và camera
+- Firmware điều khiển robot · [ESP32-S3](https://github.com/nguyenhuuddinh/NCHK_robotFirefighting_mainBoard_esp32_S3/tree/codex/raw-serial-bridge-v2)
+- Repo huấn luyện model AI của cộng sự: ...
 
-[Fire Robot Control](apps/fire_robot_control/README.md) cung cấp giao diện quan sát,
-quét/lưu/chọn map và quản lý phiên. Mốc source app ngày 30/10/2026 dùng inflation
-0,30 m và model ngoài repo `best_minireplay.pt`; giữ nguyên bộ R5 bên dưới.
-Xem [hướng dẫn khôi phục và giới hạn QA](apps/fire_robot_control/docs/SOURCE_CHECKPOINT_2026-10-30.md).
+![Fire Robot Control hiển thị bản đồ TN1 và bảng camera YOLO](apps/fire_robot_control/docs/assets/NATIVE_PREVIEW_TN1.png)
 
-## Bản R5 hiện hành
+*Bản xem trước RViz với bản đồ TN1 đã lưu và dữ liệu mô phỏng.*
 
-Source R5 automatic ngày 29/10/2026 nằm trong **[releases/r5_20261029](releases/r5_20261029/README.md)**. Đây là snapshot đầy đủ của packet `0c54d9b79765`, dùng model `best_29_10_2026.pt` với confidence0,15 và firmware ESP32 `ce19ecd3f4fa`.
+## Kiến trúc hệ thống
 
-Thư mục `ros2_ws/` và `scripts/` ở gốc vẫn giữ workflow nền trước khi tích hợp R5. Khi cần đúng code R5 đã debug, dùng snapshot và manifest trong thư mục release; xem README của release để phân biệt kết quả offline và runtime còn chờ.
+| Thành phần | Vai trò |
+| --- | --- |
+| **Laptop** | Chạy SLAM Toolbox, Nav2, YOLO và ứng dụng RViz |
+| **Raspberry Pi** | Thu nhận LiDAR và camera, chuyển dữ liệu qua Wi-Fi và giao tiếp với ESP32-S3 qua USB serial |
+| **ESP32-S3** | Điều khiển động cơ, đọc encoder và IMU, điều khiển bơm và servo |
 
-Firmware đi kèm: [NCHK_robotFirefighting_mainBoard_esp32_S3](https://github.com/nguyenhuuddinh/NCHK_robotFirefighting_mainBoard_esp32_S3), snapshot `releases/r5_20261029/firmware`.
+## Model YOLO của ứng dụng
+
+Checkpoint [`best_minireplay.pt`](models/best_minireplay.pt) đi kèm source.
+Model có hai lớp `0: fire` và `1: person`. Package `fire_robot_perception` dùng
+lớp `fire` để tạo mục tiêu nhận diện. Phiên bản Ultralytics ghi trong checkpoint
+là `8.4.192`, với giấy phép [AGPL-3.0](https://www.ultralytics.com/license).
+
+Sau khi clone, kiểm tra file từ thư mục gốc của repo:
+
+```bash
+sha256sum models/best_minireplay.pt
+```
+
+SHA-256 mong đợi là
+`e792f896faf3fb584842898e93913cdfd0fc33b5d48d620163fadd15f02212c4`.
+Với workspace ROS đã build và source, có thể chọn file này khi chạy riêng
+package perception trên laptop:
+
+```bash
+ros2 launch fire_robot_perception perception.launch.py \
+  model_path:="$(pwd)/models/best_minireplay.pt"
+```
+
+App RViz đang ghim cùng checksum và dùng đường dẫn model trong
+[`app_model.py`](apps/fire_robot_control/services/app_model.py).
+Xem [hướng dẫn mở app và yêu cầu triển khai](apps/fire_robot_control/README.md).
+
+## Các mốc source và hướng dẫn chạy
+
+- [Fire Robot Control](apps/fire_robot_control/README.md) hướng dẫn mở bản
+  preview và vận hành ứng dụng trên laptop.
+- [Snapshot ROS R5 ngày 29/10/2026](releases/r5_20261029/README.md) ghi lại
+  packet `0c54d9b79765`, checkpoint `best_29_10_2026.pt` và firmware ESP32-S3
+  đi kèm. Snapshot có manifest và trạng thái kiểm thử riêng.
+- [Workflow ROS nền](scripts/README.md) hướng dẫn quét map và chạy từng phần
+  từ workspace `ros2_ws/` ở gốc.

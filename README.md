@@ -10,7 +10,7 @@ Repo này chứa workspace ROS 2, giao diện RViz và checkpoint YOLO dùng tr�
 laptop.
 
 - Firmware điều khiển robot · [ESP32-S3](https://github.com/nguyenhuuddinh/NCHK_robotFirefighting_mainBoard_esp32_S3/tree/codex/raw-serial-bridge-v2)
-- Repo huấn luyện model AI của cộng sự: ...
+- Repo huấn luyện model AI: [Leo4Bits/ProjectTrain_Person_Fire_detection](https://github.com/Leo4Bits/ProjectTrain_Person_Fire_detection)
 
 ![Fire Robot Control hiển thị bản đồ TN1 và bảng camera YOLO](apps/fire_robot_control/docs/assets/NATIVE_PREVIEW_TN1.png)
 
